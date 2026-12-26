@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Assignment 2 — Recipes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "recipeId",
+      "value": "3f1c2a9e-7b4d-4c1e-9a2f-5d8e6b7c0a11"
+    }
+  ],
+  "item": [
+    {
+      "name": "API info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "List recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes"
+      }
+    },
+    {
+      "name": "Filter by difficulty",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes?difficulty=easy"
+      }
+    },
+    {
+      "name": "Create recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recipes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ramen\", \"cuisine\": \"Japanese\", \"difficulty\": \"medium\", \"cookingTime\": 40}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('recipeId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get recipe",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}"
+      }
+    },
+    {
+      "name": "Replace recipe",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ramen\", \"cuisine\": \"Japanese\", \"difficulty\": \"medium\", \"cookingTime\": 40}"
+        }
+      }
+    },
+    {
+      "name": "Update recipe",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cookingTime\":20}"
+        }
+      }
+    },
+    {
+      "name": "Delete recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}"
+      }
+    },
+    {
+      "name": "Error: invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recipes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": "
+        }
+      }
+    },
+    {
+      "name": "Error: validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recipes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"difficulty\":\"extreme\"}"
+        }
+      }
+    },
+    {
+      "name": "Error: record not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes/unknown-id"
+      }
+    },
+    {
+      "name": "Error: unsupported method",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/recipes"
+      }
+    },
+    {
+      "name": "Error: unknown path",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/unknown"
+      }
+    }
+  ]
+}
